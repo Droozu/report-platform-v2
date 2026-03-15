@@ -1,0 +1,11 @@
+services:
+  report-platform:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./reports:/app/reports:ro
+      - ./artifacts:/app/artifacts
+      - ./src/report_platform/reports/renderers:/app/src/report_platform/reports/renderers:ro
+    command: ["run", "summery_report", "--minutes", "60"]
+    restart: "no"

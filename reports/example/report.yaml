@@ -1,0 +1,49 @@
+# Уникальное имя отчета в системе
+name: 
+# Человекочитаемое описание отчета
+description: ""
+# Имя БД / подключения из конфигурации datasource
+db:
+# SQL файл с запросом (обычно лежит в sql/ или queries/)
+sql_query: 
+
+
+sql_params:
+  # Порядок передачи параметров в SQL (важно для positional params)
+  order: ["start_dt", "end_dt"]
+  # Время начала отчетного периода формат "09:00:00"
+  time_from: ""
+  # Время окончания отчетного периода формат "09:00:00"
+  time_to: ""
+  # Учитывать ли выходные при расчете дат (true/false)
+  weekend_flag: true
+
+
+guards:
+  # Разрешать только SELECT-запросы (защита от UPDATE/DELETE/INSERT) (true/false)
+  allow_only_select: true
+  # Требовать чтобы запрос начинался с SELECT или WITH (true/false)
+  require_select_or_with: true
+
+
+output:
+  # Тип выходного файла (xlsx / csv / pdf / html и т.д.)
+  type: 
+  # Excel шаблон, используемый для формирования отчета
+  template: 
+  # Имя выходного файла
+  # {current_day} подставляется автоматически
+  filename: ""
+  # Имя renderer / обработчика формирования отчета
+  renderer: 
+  # Имя модели данных, используемой в шаблоне
+  data_model: 
+
+
+telegram:
+  # Отправлять ли отчет в Telegram (true/false)
+  enabled: true
+  # Подпись к сообщению (поддерживается HTML)
+  caption: ""
+  # ID чата / канала Telegram
+  chat_id: ""
